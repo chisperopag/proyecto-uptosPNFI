@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad Digital El Chispero | UPTOS Clodosbaldo Russián</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --azul-primario: #003366;
+            --azul-claro: #0056b3;
+            --azul-celeste: #e6f0ff;
+            --blanco: #ffffff;
+            --gris-texto: #333333;
+            --rojo-alerta: #d9534f;
+            --verde-seguro: #28a745;
+            --dorado-uptos: #b8860b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+        body { background-color: var(--blanco); color: var(--gris-texto); scroll-behavior: smooth; line-height: 1.6; }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background: var(--azul-primario);
+            color: white;
+            padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 2000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; font-size: 0.85rem; transition: 0.3s; text-transform: uppercase; }
+        .nav-links a:hover { color: var(--azul-celeste); }
+        .menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+        .logo-institucion {height: 50px; /* Tamaño ideal para que se vea claro */width: auto;object-fit: contain;/* Si el logo se ve muy oscuro sobre el azul, puedes añadir: filter: contrast(1.2); */}
+
+@media (max-width: 600px) {
+    .logo-institucion {
+        height: 40px; /* Un poco más pequeño en celulares */
+    }
+}
+
+        /* --- CARRUSEL --- */
+        .carousel { position: relative; height: 550px; overflow: hidden; background: #000; }
+        .slide {
+            position: absolute; width: 100%; height: 100%;
+            opacity: 0; transition: opacity 1s ease-in-out;
+            background-size: cover; background-position: center;
+        }
+        .slide.active { opacity: 1; }
+        .slide-overlay {
+            position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,51,102,0.8), rgba(0,0,0,0.4));
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 20px;
+        }
+        .slide-text h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+
+        /* --- SECCIONES --- */
+        section { padding: 90px 10%; border-bottom: 1px solid #eee; }
+        .container { max-width: 1200px; margin: auto; }
+        .section-title { color: var(--azul-primario); font-size: 2.5rem; text-align: center; margin-bottom: 50px; position: relative; }
+        .section-title::after { content: ''; width: 80px; height: 4px; background: var(--azul-claro); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        /* --- COMUNIDAD (HISTORIA) --- */
+        .history-box { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; }
+        .history-text h3 { color: var(--azul-claro); margin-bottom: 15px; font-size: 1.4rem; }
+        .limits-list { list-style: none; margin-top: 15px; background: var(--azul-celeste); padding: 20px; border-radius: 10px; }
+        .map-container { border-radius: 20px; overflow: hidden; border: 6px solid var(--azul-celeste); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        /* --- ALERTAS EXTENDIDAS --- */
+        .fraud-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .fraud-card { background: white; border: 1px solid #e2e8f0; padding: 30px; border-radius: 15px; transition: 0.3s; position: relative; overflow: hidden; }
+        .fraud-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .fraud-card h4 { color: var(--rojo-alerta); margin-bottom: 15px; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+        .fraud-card.vip { border-top: 5px solid var(--rojo-alerta); }
+
+        /* --- TESTIMONIOS --- */
+        .testimonios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .test-card { background: var(--azul-celeste); padding: 40px; border-radius: 25px; position: relative; }
+        .test-card img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 4px solid var(--blanco); margin-bottom: 20px; }
+        .quote-icon { font-size: 2rem; color: var(--azul-claro); opacity: 0.3; position: absolute; top: 20px; right: 20px; }
+
+        /* --- BANCOS --- */
+        .bancos-container { text-align: center; background: var(--azul-primario); color: white; padding: 60px 10%; }
+        .bancos-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 30px; }
+        .banco-btn { padding: 12px 25px; background: white; color: var(--azul-primario); text-decoration: none; border-radius: 5px; font-weight: bold; transition: 0.3s; border: 2px solid transparent; }
+        .banco-btn:hover { background: var(--azul-claro); color: white; border-color: white; }
+
+        /* --- FOOTER Y EQUIPO --- */
+        footer { 
+            background: #001a33; 
+            color: white; 
+            padding: 60px 10% 20px; 
+            position: relative; /* Para que el logo no se salga */
+            overflow: hidden;    /* Para que el logo no cree barras de scroll */
+        }
+
+        .footer-logo-difuminado {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 450px;         
+            opacity: 0.07;        
+            filter: grayscale(100%) blur(2px); 
+            z-index: 0;           
+            pointer-events: none; 
+        }
+
+        .footer-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 50px; 
+            margin-bottom: 40px; 
+            position: relative; 
+            z-index: 1; /* Texto encima del logo */
+        }
+        
+        .team-list { list-style: none; margin-top: 20px; }
+        .team-list li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .btn-ws { background: #25d366; color: white; padding: 18px 35px; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; font-weight: bold; margin-top: 20px; transition: 0.3s; }
+        .btn-ws:hover { background: #1ebd5e; transform: scale(1.05); }
+
+        /* Estilo para el link del correo */
+        .email-link {
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px dashed #e6f0ff;
+            transition: 0.3s;
+        }
+        .email-link:hover { color: var(--azul-celeste); }
+
+        /* --- FAQ --- */
+        .faq-container { max-width: 900px; margin: auto; }
+        .accordion { 
+
+            background: #f1f5f9; 
+            color: var(--azul-primario); 
+            cursor: pointer; 
+            padding: 25px; /* Un poco más de espacio para el dedo o el mouse */
+            width: 100%; 
+            text-align: left; 
+            border: none; 
+            outline: none; 
+            transition: 0.4s; 
+            margin-bottom: 10px; 
+            border-radius: 10px; 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center;
+
+        font-size: 1.2rem;   /* Letra bien grande */
+        font-weight: 900;    /* Letra bien gruesa/negrita */
+       }
+
+       .active, .accordion:hover { background: var(--azul-claro); color: white; }
+
+       .panel { 
+           padding: 20px 22px; 
+           display: none; 
+           background: white; 
+           border-left: 5px solid var(--azul-claro); 
+           margin-bottom: 15px; 
+           font-size: 1.2rem;
+        }       
+
+/* --- DISEÑO PARA CELULARES (RESPONSIVO) --- */
+@media (max-width: 900px) {
+    /* Navegación */
+    .menu-btn { display: block; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; width: 100%;
+        background: var(--azul-primario);
+        padding: 20px; gap: 15px;
+        text-align: center;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-links.active { display: flex; }
+
+    /* Secciones y Contenedores */
+    section { padding: 40px 5%; } /* Menos espacio a los lados */
+    .container { width: 100%; }
+    
+    /* El Carrusel más pequeño */
+    .carousel { height: 350px; }
+    .slide-text h1 { font-size: 1.8rem; }
+
+    /* ¡ESTO ES LO MÁS IMPORTANTE! Arregla el amontonamiento */
+    .history-box, .footer-grid, .fraud-grid, .testimonios-grid { 
+        grid-template-columns: 1fr !important; /* Pone una cosa debajo de la otra */
+        gap: 30px; 
+    }
+
+    /* Centrar textos en el footer para celular */
+    .footer-grid div { 
+        text-align: center !important; 
+    }
+    
+    .logo-area { flex-direction: column; gap: 5px; text-align: center; }
+
+    /* Ajustar los botones para que no se salgan de la pantalla */
+    .bancos-grid { flex-direction: column; align-items: center; }
+    .banco-btn { width: 90%; text-align: center; }
+    
+    /* El acordeón en celular */
+    .accordion { font-size: 1.2rem; padding: 15px; }
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-area">
+            <img src="img/logo-uptos.gif" alt="Logo UPTOS" class="logo-institucion">
+    
+            <div>
+                <div style="font-weight: 900; line-height: 1;">EL CHISPERO</div>
+                <div style="font-size: 0.65rem; letter-spacing: 2px;">SEGURIDAD DIGITAL UPTOS</div>
+            </div>
+        </div>
+
+        <i class="fas fa-bars menu-btn" onclick="toggleMenu()"></i> 
+    
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#historia">Comunidad</a></li>
+            <li><a href="#fraudes">Tipos de Fraude</a></li>
+            <li><a href="#guia">Guía</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio" class="carousel">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200')">
+            <div class="slide-overlay">
+                <div class="slide-text">
+                    <h1>Protegiendo a comunidades</h1>
+                    <p>Proyecto de una página web informativa para la prevención de fraudes virtuales en la comunidad El Chispero.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200')">
+            <div class="slide-overlay">
+                <div class="slide-text">
+                    <h1> Uptos "Clodosbaldo Russián"</h1>
+                    <p>Estudiantes de informática al servicio para la seguridad de nuestras comunidades.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="historia">
+        <div class="container">
+            <h2 class="section-title">Nuestra Comunidad: El Chispero</h2>
+            <div class="history-box">
+                <div class="history-text">
+                    <h3>Reseña Histórica</h3>
+                    <p>Fundada alrededor de <strong>1977</strong>, nuestra comunidad nació del anhelo de familias venezolanas por un hogar propio en zonas cercanas a INIA y CAIP. Liderados por <strong>Luisa Rodríguez, Amalia de la Cruz y Jesús Mudarra</strong>, los primeros habitantes construyeron estructuras modestas que, con solidaridad, se transformaron en lo que hoy es <strong>"El Chispero"</strong>.</p>
+                    <br>
+                    <p>Ubicada en la parroquia Valentín Valiente del Estado Sucre, goza de una posición privilegiada frente al Mar Caribe.</p>
+                    <ul class="limits-list">
+                        <li><strong>Norte:</strong> Mar Caribe</li>
+                        <li><strong>Sur:</strong> Cerro Pan de Azúcar</li>
+                        <li><strong>Este:</strong> Comunidad El Pozo</li>
+                        <li><strong>Oeste:</strong> Comunidad Virgen del Valle</li>
+                    </ul>
+                </div>
+               <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1160.9287043663146!2d-64.14049939831945!3d10.471956459744812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c326f00003b172d%3A0x7f1fa200016df002!2sCancha%20el%20Chispero!5e1!3m2!1ses-419!2sus!4v1770335842793!5m2!1ses-419!2sus" width="100%" height="400" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <section id="fraudes" style="background: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title">Fraudes más comunes actualmente</h2>
+            <div class="fraud-grid">
+                <div class="fraud-card vip">
+                    <h4><i class="fab fa-whatsapp"></i> "Hola, soy María/Juan"</h4>
+                    <p>Suplantación de identidad para vender divisas falsas o pedir dinero por "emergencias". **Nunca transfieras sin llamar por voz antes.**</p>
+                </div>
+                <div class="fraud-card vip">
+                    <h4><i class="fas fa-chart-line"></i> Estafas P2P (Binance)</h4>
+                    <p>Uso de capturas de Pago Móvil editadas y triangulación de fondos. Revisa siempre la reputación del comerciante en el mercado P2P.</p>
+                </div>
+                <div class="fraud-card vip">
+                    <h4><i class="fas fa-tasks"></i> Falsas Ofertas (Likes)</h4>
+                    <p>Te pagan pequeñas sumas por dar "likes" a videos para ganar tu confianza y luego pedirte "inversiones" grandes que nunca devuelven.</p>
+                </div>
+                <div class="fraud-card vip">
+                    <h4><i class="fas fa-university"></i> Phishing Bancario</h4>
+                    <p>Mensajes falsos del BDV o Banesco sobre "bloqueos de cuenta" para que entregues tus coordenadas o claves.</p>
+                </div>
+                <div class="fraud-card vip">
+                    <h4><i class="fas fa-id-card"></i> Falsos Gestores</h4>
+                    <p>Estafadores que fingen ser gestores del SAIME o INTT. Cobran en divisas y desaparecen sin entregar el documento.</p>
+                </div>
+                <div class="fraud-card vip">
+                    <h4><i class="fas fa-qrcode"></i> QRishing Malicioso</h4>
+                    <p>Códigos QR que al ser escaneados instalan virus en tu celular para robar contraseñas de bancos y correos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section id="guia">
+    <div class="container">
+        <h2 class="section-title">Guía Anti-Fraude</h2>
+        <div class="faq-container">
+
+            <button class="accordion" onclick="toggleFaq(0)">
+                ¿Qué es el phishing? (estafas por mensajes o correos) <i class="fas fa-plus"></i>
+            </button>
+            <div class="panel">
+                <p>
+                    El <strong>phishing</strong> es un tipo de estafa donde delincuentes envían correos electrónicos
+                    o mensajes haciéndose pasar por bancos, empresas o servicios conocidos.
+                    Su objetivo es engañarte para que entregues contraseñas, códigos o datos personales.
+                    <strong>Ninguna empresa real pide estos datos por mensaje.</strong>
+                </p>
+            </div>
+
+            <button class="accordion" onclick="toggleFaq(1)">
+                ¿Qué es el smishing? (estafas por SMS o WhatsApp) <i class="fas fa-plus"></i>
+            </button>
+            <div class="panel">
+                <p>
+                    El <strong>smishing</strong> es similar al phishing, pero llega por mensajes de texto o WhatsApp.
+                    Suelen incluir enlaces falsos y mensajes urgentes como “su cuenta será bloqueada”
+                    o “tiene un paquete retenido”.
+                    No hagas clic en enlaces ni respondas estos mensajes.
+                </p>
+            </div>
+
+            <button class="accordion" onclick="toggleFaq(2)">
+                ¿Qué es el vishing? (estafas por llamadas telefónicas) <i class="fas fa-plus"></i>
+            </button>
+            <div class="panel">
+                <p>
+                    El <strong>vishing</strong> es una estafa realizada por teléfono.
+                    Los estafadores dicen llamar del banco, de soporte técnico o de una institución pública.
+                    Buscan que entregues información personal o códigos.
+                    <strong>Cuelga siempre y llama tú al número oficial.</strong>
+                </p>
+            </div>
+
+            <button class="accordion" onclick="toggleFaq(3)">
+                ¿Qué son las estafas de premios o beneficios falsos? <i class="fas fa-plus"></i>
+            </button>
+            <div class="panel">
+                <p>
+                    Estas estafas informan que ganaste un premio, bono o ayuda económica que nunca solicitaste.
+                    Para “entregarlo” piden pagos, datos personales o códigos.
+                    Si no participaste en nada, el premio no existe.
+                </p>
+            </div>
+
+            <button class="accordion" onclick="toggleFaq(4)">
+                ¿Qué son las estafas de suplantación de identidad? <i class="fas fa-plus"></i>
+            </button>
+            <div class="panel">
+                <p>
+                    En este tipo de fraude, delincuentes se hacen pasar por familiares, amigos o empresas conocidas.
+                    Pueden usar fotos, nombres reales o información pública.
+                    Antes de ayudar o enviar dinero, verifica llamando directamente a la persona.
+                </p>
+            </div>
+
+            <button class="accordion" onclick="toggleFaq(5)">
+                ¿Qué son las estafas por enlaces falsos? <i class="fas fa-plus"></i>
+            </button>
+            <div class="panel">
+                <p>
+                    Consisten en páginas web falsas que imitan a bancos o servicios reales.
+                    Al ingresar tus datos, estos quedan en manos de los estafadores.
+                    Siempre escribe la dirección del sitio tú mismo o usa la aplicación oficial.
+                </p>
+            </div>
+
+            <button class="accordion" onclick="toggleFaq(6)">
+                ¿Qué debo hacer si sospecho o fui víctima de una estafa? <i class="fas fa-plus"></i>
+            </button>
+            <div class="panel">
+                <p>
+                    Detén todo contacto de inmediato.
+                    Comunícate con tu banco o empresa afectada para bloquear tus cuentas.
+                    Cambia tus contraseñas y guarda los mensajes o números recibidos.
+                    Pide ayuda a un familiar y realiza la denuncia correspondiente.
+                </p>
+            </div>
+
+            <button class="accordion" onclick="toggleFaq(7)">
+                ¿Cómo puedo protegerme mejor todos los días? <i class="fas fa-plus"></i>
+            </button>
+            <div class="panel">
+                <p>
+                    No compartas información personal.
+                    Mantén tu teléfono y computadora actualizados.
+                    Desconfía de mensajes inesperados.
+                    Ante la duda, detente y consulta con alguien de confianza.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section id="testimonios">
+        <div class="container">
+            <h2 class="section-title">Historias de la Comunidad</h2>
+            <div class="testimonios-grid">
+                <div class="test-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <img src="img/IMG_4800.jpeg" alt="José P.">
+                    <p>“Hice un pedido por internet y todo parecía normal, pero al momento de pagar el producto, el vendedor desapareció. Nunca recibí respuesta ni el producto.”</p>
+                    <br><b>José P. 19 años – Fraude en compras en línea</b>
+                </div>
+                <div class="test-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <img src="img/1000265244.jpg" alt="Carmen H.">
+                    <p>“Recibí un enlace para cobrar un bono de la plataforma Patria. Al ingresar, accedieron a mi perfil y desviaron la llegada de mi bono.”</p>
+                    <br><b>Carmen H. – Phishing (suplantación de la plataforma Patria)</b>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bancos-container">
+        <h3>Accesos Directos Seguros</h3>
+        <div class="bancos-grid">
+            <a href="https://www.bancodevenezuela.com" target="_blank" class="banco-btn">Banco de Venezuela</a>
+            <a href="https://www.mercantilbanco.com" target="_blank" class="banco-btn">Mercantil</a>
+            <a href="https://www.banesco.com" target="_blank" class="banco-btn">Banesco</a>
+            <a href="https://www.bbvaprovincial.com" target="_blank" class="banco-btn">BBVA Provincial</a>
+            <a href="https://www.bancamiga.com" target="_blank" class="banco-btn">Bancamiga</a>
+            <a href="https://www.bancaribe.com" target="_blank" class="banco-btn">Bancaribe</a>
+            <a href="https://www.bncenlinea.com/" target="_blank" class="banco-btn">BNC(Banco Nacional de Crédito)</a>
+            <a href="https://www.bdt.com.ve/" target="_blank" class="banco-btn">BDT(Banco Digital de los Trabajadores)</a>
+        </div>
+    </div>
+
+    <footer id="contacto">
+        <img src="img/logo-uptos.gif" class="footer-logo-difuminado" alt="">
+
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Equipo Académico</h3>
+                    <ul class="team-list">
+                        <li><i class="fas fa-user-graduate"></i> Valeria Llorens</li>
+                        <li><i class="fas fa-user-graduate"></i> Raquel Moreno</li>
+                        <li><i class="fas fa-user-graduate"></i> Juan Lobatón</li>
+                    </ul>
+                    <p style="margin-top: 20px; color: #cbd5e1;"><b>Institución:</b> Universidad Politécnica Territorial del Oeste de Sucre "Clodosbaldo Russián"</p>
+                </div>
+                <div style="text-align: right;">
+                    <h3>Atención Directa</h3>
+                    <p>¿Tienes dudas o sospechas de una estafa?</p>
+                    <p>Descríbenos con detalle como podemos ayudarte</p>
+                    <a href="https://wa.me/584228534442?text=Hola,%20vengo%20de%20la%20página%20web%20y%20necesito%20asesoría%20sobre%20seguridad%20digital" class="btn-ws"><i class="fab fa-whatsapp"></i> WhatsApp Soporte</a>
+                    
+                    <p style="margin-top: 15px;">
+                        Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=soportechispero@gmail.com" target="_blank" class="email-link">soportechispero@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+            <hr style="opacity: 0.2;">
+            <p style="text-align: center; margin-top: 30px; font-size: 0.9rem; opacity: 0.7;">© 2025 Prevención Fraudes Chispero.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Carrusel automático
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 5000);
+
+        // Menú Hamburguesa
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Cerrar menú al hacer click en link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // FAQ Acordeón
+        function toggleFaq(index) {
+            const panels = document.querySelectorAll('.panel');
+            const accs = document.querySelectorAll('.accordion');
+            const isOpen = panels[index].style.display === "block";
+            panels.forEach(p => p.style.display = "none");
+            accs.forEach(a => a.classList.remove("active"));
+            if (!isOpen) {
+                panels[index].style.display = "block";
+                accs[index].classList.add("active");
+            }
+        }
+    </script>
+</body>
+</html>
